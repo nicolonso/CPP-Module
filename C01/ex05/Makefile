@@ -1,4 +1,4 @@
-# Makefile for attack
+# Makefile for Harl
 
 NAME 			=  Harl
 

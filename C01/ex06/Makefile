@@ -1,4 +1,4 @@
-# Makefile for attack
+# Makefile for HarlFilter
 
 NAME 			=  harlFilter
 

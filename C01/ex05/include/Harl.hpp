@@ -2,7 +2,6 @@
 # define HARL_HPP
 
 # include <string>
-# include <iomanip>
 # include <iostream>
 
 class Harl

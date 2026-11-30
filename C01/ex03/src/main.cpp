@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nalfonso <nalfonso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 19:23:16 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/11/21 19:44:32 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/11/29 15:00:16 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	main( )
 		jim.attack();
 		club.setType("some other type of club");
 		jim.attack();
-}
+	}
 
 	return (0);
 

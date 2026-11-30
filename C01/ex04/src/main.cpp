@@ -6,15 +6,13 @@
 /*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:07:15 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/11/22 13:41:03 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/11/29 15:06:58 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <string>
-#include <iomanip>
 #include <iostream>
 #include <fstream>
-#include <sstream>
 
 int read_and_replace(std::string &file_replace, const std::string& s1,const std::string& s2)
 {
@@ -40,27 +38,25 @@ int read_and_replace(std::string &file_replace, const std::string& s1,const std:
 int main(int ac, char **av)
 {
 	if (ac != 4)
-		return (std::cout << "Input error" << std::endl, 1);
+		return (std::cerr << " Usage: ./replace <filename> <s1> <s2>." << std::endl, 1);
 	
 	std::string nameReplace((const char *)av[1]);
 	std::ifstream	file(av[1]);
-	std::stringstream	buffer;
-
 	std::string s1 = av[2];
 	std::string s2 = av[3];
 	
 	if (s1.empty())
 		return (std::cerr << "Invalid argument" << std::endl, 1);
 
-	if (!file)
-		return (std::cerr << "File error" << std::endl, 1);
-
 	if (!file.is_open())
 		return (std::cerr << "Failed to open the file" << std::endl, 1);
-	
-	buffer << file.rdbuf();
-	
-	std::string contents = buffer.str();
+
+	std::string contents;
+	char chunk[4096];
+	while (file.read(chunk, sizeof(chunk)) || file.gcount() > 0)
+		contents.append(chunk, file.gcount());
+	if (file.bad())
+		return (std::cerr << "Failed to read the file" << std::endl, 1);
 	
 	if (read_and_replace( contents , s1 , s2))
 		return (std::cerr << "Invalid search string" << std::endl, 1);

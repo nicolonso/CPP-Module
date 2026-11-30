@@ -2,14 +2,13 @@ NAME 			=  replace
 
 # Directories
 
-INCLUDE			= include/
 SRC_DIR 		= src/
 OBJ_DIR 		= obj/
 
 # Flags
 
 CXX 			= c++
-CXXFLAGS 		= -Wall -Wextra -Werror -std=c++98 -I$(INCLUDE)
+CXXFLAGS 		= -Wall -Wextra -Werror -std=c++98
 RM 				= rm -f
 
 # Source files
