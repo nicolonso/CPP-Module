@@ -2,16 +2,12 @@
 # define FIXED_HPP
 
 # include <iostream>
-# include <cstring>
-# include <cstdlib>
-# include <iomanip>
-# include <string>
 
 class Fixed
 {
 	private:
-		int					_fixed_ptr;
-		static const int	_fractional_bites = 8;
+		int					_rawBits;
+		static const int	_fractionalBits = 8;
 	public:
 		Fixed();
 		Fixed(const Fixed &copy); // Copy constructor
