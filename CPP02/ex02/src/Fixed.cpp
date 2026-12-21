@@ -6,7 +6,7 @@
 /*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:32:19 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/12/16 19:55:07 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/12/21 21:20:30 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ Fixed::Fixed(const Fixed &copy)
 
 Fixed &Fixed::operator=( const Fixed &other )
 {
+	//check this ine if other is the same
 	std::cout << "Copy assignment operator called\n";
 	this->_rawBits = other.getRawBits();
 	return *this;
@@ -59,4 +60,111 @@ float Fixed::toFloat() const
 void	Fixed::setRawBits(int const raw)
 {
 	this->_rawBits = raw;	
+}
+
+bool	Fixed::operator<( const Fixed &other)
+{
+	return (this->_rawBits < other.getRawBits());
+}
+
+
+bool	Fixed::operator>( const Fixed &other)
+{
+	return (this->_rawBits > other.getRawBits());
+}
+
+
+bool	Fixed::operator<=( const Fixed &other)
+{
+	return (this->_rawBits <= other.getRawBits());
+}
+
+
+bool	Fixed::operator>=( const Fixed &other)
+{
+	return (this->_rawBits >= other.getRawBits());
+}
+
+
+bool	Fixed::operator==( const Fixed &other)
+{
+	return (this->_rawBits == other.getRawBits());
+}
+
+
+bool	Fixed::operator!=( const Fixed &other)
+{
+	return (this->_rawBits != other.getRawBits());
+}
+
+Fixed Fixed::operator+( const Fixed &other)
+{
+	Fixed	result;
+
+	result.setRawBits(this->_rawBits + other.getRawBits());
+	return result;
+}
+
+Fixed Fixed::operator-( const Fixed &other)
+{
+	Fixed	result;
+
+	result.setRawBits(this->_rawBits - other.getRawBits());
+	return result;
+}
+
+Fixed Fixed::operator*( const Fixed &other)
+{
+	Fixed	result;
+
+	result.setRawBits(this->_rawBits * other.getRawBits());
+	return result;
+}
+
+Fixed Fixed::operator/( const Fixed &other)
+{
+	Fixed	result;
+
+	result.setRawBits(this->_rawBits / other.getRawBits());
+	return result;
+}
+
+Fixed	Fixed::operator++()
+{
+	return (this->_rawBits++, *this);
+}
+
+Fixed	Fixed::operator++( int )
+{
+	Fixed result(*this);
+
+	return (this->_rawBits++, result);
+}
+
+Fixed	Fixed::operator--()
+{
+	return (this->_rawBits--, *this);
+}
+
+Fixed	Fixed::operator--( int )
+{
+	Fixed	result(*this);
+
+	return (this->_rawBits--, result);
+}
+
+float Fixed::min( const Fixed &first, const Fixed &second)
+{
+	if (first.getRawBits() < second.getRawBits())
+		return first.toFloat();
+	else
+		return second.toFloat();
+}
+
+float Fixed::max( const Fixed &first, const Fixed &second)
+{
+	if (first.getRawBits() > second.getRawBits())
+		return first.toFloat();
+	else
+		return second.toFloat();
 }
