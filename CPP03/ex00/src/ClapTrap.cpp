@@ -6,7 +6,7 @@
 /*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:12:39 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/12/22 11:12:18 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:18:56 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	ClapTrap::beRepaired(unsigned int amount)
 	if (this->_energyPoints > 0)
 	{
 		this->_energyPoints--;
-		std::cout << "ClapTrap " << this->_name << " be repaired " << amount << ". " << this->_hitPoints << "points of hp!" << std::endl;
+		std::cout << "ClapTrap " << this->_name << " be repaired " << amount << ". " << this->_hitPoints << " points of hp!" << std::endl;
 	}
 	else
 		std::cout << "ClapTrap " << this->_name << " don't have energy." << std::endl;

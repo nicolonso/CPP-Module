@@ -6,7 +6,7 @@
 /*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:12:39 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/12/22 11:12:18 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:18:41 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,19 @@
 
 ClapTrap::ClapTrap( ) : _name("None") , _hitPoints(10) , _energyPoints(10), _attackDamage(0) 
 {
-	std::cout << "Default Constructor\n";	
+	std::cout << "Default Constructor ClapTrap\n";	
 }
 
 ClapTrap::ClapTrap( const std::string name ) : _name(name) , _hitPoints(10) , _energyPoints(10), _attackDamage(0) 
 {
-	std::cout << "Constructor called\n";	
+	std::cout << "Constructor ClapTrap called\n";	
 }
 
-ClapTrap::~ClapTrap() { std::cout << "Destructor called" << std::endl; }
+ClapTrap::~ClapTrap() { std::cout << "Destructor ClapTrap called" << std::endl; }
 
 ClapTrap::ClapTrap( const ClapTrap &other )
 {
-	std::cout << "Copy constructor called" << std::endl;
+	std::cout << "Copy ClapTrap constructor called" << std::endl;
 	this->_name = other._name; 	
 	this->_attackDamage = other._attackDamage;
 	this->_energyPoints = other._energyPoints;
@@ -35,7 +35,7 @@ ClapTrap::ClapTrap( const ClapTrap &other )
 
 ClapTrap	&ClapTrap::operator=( const ClapTrap &other )
 {
-	std::cout << "Constructor operator= called" << std::endl;
+	std::cout << "Constructor ClapTrap operator= called" << std::endl;
 	this->_name = other._name; 	
 	this->_attackDamage = other._attackDamage;
 	this->_energyPoints = other._energyPoints;
@@ -65,7 +65,7 @@ void	ClapTrap::beRepaired(unsigned int amount)
 	if (this->_energyPoints > 0)
 	{
 		this->_energyPoints--;
-		std::cout << "ClapTrap " << this->_name << " be repaired " << amount << ". " << this->_hitPoints << "points of hp!" << std::endl;
+		std::cout << "ClapTrap " << this->_name << " be repaired " << amount << ". " << this->_hitPoints << " points of hp!" << std::endl;
 	}
 	else
 		std::cout << "ClapTrap " << this->_name << " don't have energy." << std::endl;
