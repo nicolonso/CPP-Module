@@ -32,7 +32,7 @@ all:			$(NAME)
 
 $(NAME):		$(OBJ)
 				@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
-				@echo "ClapTrap compiled"
+				@echo "Animal compiled"
 
 $(OBJ_DIR)%.o:	$(SRC_DIR)%.cpp
 				@mkdir -p $(OBJ_DIR)
