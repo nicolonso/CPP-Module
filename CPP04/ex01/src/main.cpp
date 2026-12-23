@@ -6,7 +6,7 @@
 /*   By: nalfonso <nalfonso@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 15:05:34 by nalfonso          #+#    #+#             */
-/*   Updated: 2026/12/23 13:27:53 by nalfonso         ###   ########.fr       */
+/*   Updated: 2026/12/23 13:57:55 by nalfonso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,18 @@ int main()
 	
 	delete j;//should not create a leak
 	delete i;
+	
+	Animal* animals[6];
+
+	animals[0] = new Dog();
+	animals[1] = new Dog();
+	animals[2] = new Dog();
+	animals[3] = new Cat();
+	animals[4] = new Cat();
+	animals[5] = new Cat();
+	
+	for (int i = 0; i < 6; i++)
+		delete animals[i];
 	
 	return 0;
 }
